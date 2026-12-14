@@ -1,0 +1,119 @@
+:root {
+  --color-primary: #0057b8;
+  --color-primary-dark: #004080;
+  --color-text: #17263a;
+  --color-text-muted: #46596d;
+  --color-surface: #f3f7fb;
+  --color-hero: #eaf3ff;
+  --color-border: #cfdae5;
+  --color-control: #75879a;
+  --color-white: #fff;
+  --color-focus: #004cab;
+  --color-error: #a32035;
+  --color-error-bg: #fdecef;
+  --color-success: #185538;
+  --color-success-bg: #e7f4ec;
+  --color-badge-bg: #0057b8;
+  --color-badge-text: #fff;
+  --color-skeleton: #dce6f1;
+  --radius-sm: .45rem;
+  --radius-md: .75rem;
+  --radius-lg: 1rem;
+}
+
+html.theme-dark {
+  --color-primary: #5ea3ff;
+  --color-primary-dark: #8abfff;
+  --color-text: #e6edf5;
+  --color-text-muted: #a6b6c7;
+  --color-surface: #162231;
+  --color-hero: #1b2c40;
+  --color-border: #2c3e52;
+  --color-control: #5d728a;
+  --color-white: #0f1824;
+  --color-focus: #8abfff;
+  --color-error: #ff8a9b;
+  --color-error-bg: #3b1922;
+  --color-success: #7ee0ad;
+  --color-success-bg: #143326;
+  --color-badge-bg: #2667ba;
+  --color-badge-text: #fff;
+  --color-skeleton: #223449;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+  font: 1rem/1.55 system-ui, "Segoe UI", sans-serif;
+  overflow-wrap: break-word;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+}
+
+h1 {
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: .19em;
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.visually-hidden,
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  inset: .6rem auto auto .6rem;
+  padding: .65rem .95rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  font-weight: 650;
+}
