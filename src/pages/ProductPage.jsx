@@ -72,7 +72,7 @@ export default function ProductPage() {
       {!loading && !error && !product && (
         <EmptyState
           title="Товар не найден"
-          description={`Товар с идентификатором «${productId}» отсутствует в каталоге.`}
+          description={`Товар с идентификатором "${productId}" отсутствует в каталоге.`}
           action={
             <Link className="button" to="/catalog">
               Вернуться в каталог

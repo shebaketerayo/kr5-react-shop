@@ -45,8 +45,7 @@ export function ShopProvider({ children }) {
     try {
       window.localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cartItems));
     } catch {
-      // Игнорируем недоступность localStorage.
-    }
+          }
   }, [cartItems]);
 
   useEffect(() => {
@@ -57,16 +56,14 @@ export function ShopProvider({ children }) {
         window.localStorage.removeItem(STORAGE_KEYS.promo);
       }
     } catch {
-      // Игнорируем недоступность localStorage.
-    }
+          }
   }, [promoCode]);
 
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(favoriteIds));
     } catch {
-      // Игнорируем недоступность localStorage.
-    }
+          }
   }, [favoriteIds]);
 
   useEffect(() => {
@@ -74,8 +71,7 @@ export function ShopProvider({ children }) {
     try {
       window.localStorage.setItem(STORAGE_KEYS.theme, theme);
     } catch {
-      // Игнорируем недоступность localStorage.
-    }
+          }
   }, [theme]);
 
   useEffect(() => {
@@ -117,7 +113,7 @@ export function ShopProvider({ children }) {
         },
       ];
     });
-    showNotice(`Товар «${product.title}» добавлен в корзину.`);
+    showNotice(`Товар "${product.title}" добавлен в корзину.`);
   }
 
   function updateQuantity(productId, delta) {
@@ -166,7 +162,7 @@ export function ShopProvider({ children }) {
     }
     const promo = PROMO_CODES[normalized];
     if (!promo) {
-      return { ok: false, message: `Промокод «${normalized}» не найден. Доступны STUDY10 и DESK500.` };
+      return { ok: false, message: `Промокод "${normalized}" не найден. Доступны STUDY10 и DESK500.` };
     }
     if (subtotal < promo.minTotal) {
       return {
@@ -192,8 +188,8 @@ export function ShopProvider({ children }) {
       const exists = prev.includes(product.id);
       showNotice(
         exists
-          ? `Товар «${product.title}» убран из избранного.`
-          : `Товар «${product.title}» добавлен в избранное.`
+          ? `Товар "${product.title}" убран из избранного.`
+          : `Товар "${product.title}" добавлен в избранное.`
       );
       return exists ? prev.filter((id) => id !== product.id) : [...prev, product.id];
     });

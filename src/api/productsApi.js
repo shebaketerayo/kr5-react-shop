@@ -13,15 +13,12 @@ export function getImageUrl(relativePath) {
   return resolveAssetUrl(relativePath);
 }
 
-/**
- * Загружает список товаров из локального mock-JSON или будущего backend API.
- */
 export async function getProducts(options = {}) {
   const { signal, simulateError = false } = options;
 
   if (simulateError) {
     await new Promise((resolve) => setTimeout(resolve, 250));
-    throw new Error('Не удалось загрузить каталог товаров (учебная имитация ошибки сети).');
+    throw new Error('Не удалось загрузить каталог товаров.');
   }
 
   const endpoint = API_URL ? `${API_URL}/products` : resolveAssetUrl('products.json');
@@ -39,10 +36,6 @@ export async function getProducts(options = {}) {
   return data;
 }
 
-/**
- * Получает один товар по идентификатору маршрута.
- * Возвращает null, если товар с таким id не найден.
- */
 export async function getProductById(productId, options = {}) {
   const numericId = Number(productId);
   if (!Number.isInteger(numericId) || numericId <= 0) {
@@ -64,9 +57,6 @@ export async function getProductById(productId, options = {}) {
   return list.find((item) => item.id === numericId) || null;
 }
 
-/**
- * Имитация отправки заявки (готово к замене на POST /api/orders).
- */
 export async function submitOrderRequest(payload) {
   if (API_URL) {
     const response = await fetch(`${API_URL}/orders`, {

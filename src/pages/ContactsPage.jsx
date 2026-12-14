@@ -39,7 +39,7 @@ export default function ContactsPage() {
     setValues(INITIAL_CONTACT);
     setErrors({});
     setSuccessText(
-      `Спасибо, ${sender}! Сообщение проверено (учебная имитация без отправки на сервер).`
+      `Спасибо, ${sender}! Сообщение проверено. Данные никуда не отправляются.`
     );
   }
 
@@ -74,9 +74,9 @@ export default function ContactsPage() {
         <section className="contact-box">
           <h2>Режим работы</h2>
           <p>
-            Пн–Пт: 10:00–19:00
+            Пн-Пт: 10:00-19:00
             <br />
-            Сб–Вс: выходной
+            Сб-Вс: выходной
           </p>
         </section>
       </div>

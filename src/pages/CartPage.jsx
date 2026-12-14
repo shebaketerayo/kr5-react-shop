@@ -51,8 +51,8 @@ export default function CartPage() {
       <div className="page-heading">
         <h1>Корзина</h1>
         <p>
-          Товары сохраняются в localStorage. Доступные промокоды: <strong>STUDY10</strong> (−10%) и{' '}
-          <strong>DESK500</strong> (−500 ₽ от 3 000 ₽).
+          Товары сохраняются в localStorage. Доступные промокоды: <strong>STUDY10</strong> (-10%) и{' '}
+          <strong>DESK500</strong> (-500 ₽ от 3 000 ₽).
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export default function CartPage() {
                       aria-label={`Уменьшить количество: ${item.title}`}
                       onClick={() => updateQuantity(item.id, -1)}
                     >
-                      −
+                      -
                     </button>
                     <span className="qty-control__value">{item.quantity}</span>
                     <button
@@ -136,7 +136,7 @@ export default function CartPage() {
               {discount > 0 && (
                 <div className="summary-row summary-row--discount">
                   <dt>Скидка ({promoCode})</dt>
-                  <dd>−{formatPrice(discount)}</dd>
+                  <dd>-{formatPrice(discount)}</dd>
                 </div>
               )}
               <div className="summary-row summary-row--total">

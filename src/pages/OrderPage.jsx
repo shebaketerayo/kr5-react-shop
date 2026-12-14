@@ -68,10 +68,10 @@ export default function OrderPage() {
       }));
     } else if (fromCart && cartItems.length > 0) {
       const summaryLines = cartItems.map(
-        (item) => `${item.title} × ${item.quantity} (${formatPrice(item.price * item.quantity)})`
+        (item) => `${item.title} x ${item.quantity} (${formatPrice(item.price * item.quantity)})`
       );
       const promoText =
-        discount > 0 ? ` Промокод ${promoCode}: −${formatPrice(discount)}.` : '';
+        discount > 0 ? ` Промокод ${promoCode}: -${formatPrice(discount)}.` : '';
       setFormValues((prev) => ({
         ...prev,
         topic: 'product',
@@ -88,8 +88,7 @@ export default function OrderPage() {
       const { agreement, ...draftToSave } = formValues;
       window.localStorage.setItem(DRAFT_KEY, JSON.stringify(draftToSave));
     } catch {
-      // Игнорируем ошибку хранилища.
-    }
+          }
   }, [formValues]);
 
   function handleChange(event) {
@@ -115,8 +114,7 @@ export default function OrderPage() {
     try {
       window.localStorage.removeItem(DRAFT_KEY);
     } catch {
-      // Игнорируем ошибку хранилища.
-    }
+          }
   }
 
   async function handleSubmit(event) {
@@ -149,8 +147,7 @@ export default function OrderPage() {
       try {
         window.localStorage.removeItem(DRAFT_KEY);
       } catch {
-        // Игнорируем ошибку хранилища.
-      }
+              }
     } catch (err) {
       setSubmitError(err.message || 'Не удалось подготовить заявку.');
     } finally {
@@ -295,7 +292,7 @@ export default function OrderPage() {
 
           {errorCount > 0 && (
             <div className="form-status-box form-status--error form-field--wide" role="status">
-              <p>Проверьте заполнение формы: найдено ошибок — {errorCount}.</p>
+              <p>Проверьте заполнение формы, ошибок: {errorCount}.</p>
             </div>
           )}
 
@@ -309,8 +306,7 @@ export default function OrderPage() {
             <div className="form-status-box form-status--success form-field--wide" role="status">
               <strong>Заявка №{submitResult.orderNumber} успешно подготовлена.</strong>
               <p>
-                {submitResult.name}, подтверждение сформировано для {submitResult.email} (учебная
-                имитация без отправки на сервер).
+                {submitResult.name}, подтверждение сформировано для {submitResult.email}. Данные никуда не отправляются.
               </p>
               {submitResult.productTitle && <p>Выбранный товар: {submitResult.productTitle}.</p>}
             </div>

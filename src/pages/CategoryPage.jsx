@@ -66,7 +66,7 @@ export default function CategoryPage() {
       <div className="container section">
         <EmptyState
           title="Категория не найдена"
-          description={`Категория «${categorySlug}» отсутствует в каталоге.`}
+          description={`Категория "${categorySlug}" отсутствует в каталоге.`}
           action={
             <Link className="button" to="/catalog">
               Перейти в каталог

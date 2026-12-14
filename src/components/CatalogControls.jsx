@@ -74,8 +74,8 @@ export default function CatalogControls({
             <option value="default">По умолчанию</option>
             <option value="price-asc">По цене: сначала дешевле</option>
             <option value="price-desc">По цене: сначала дороже</option>
-            <option value="title-asc">По названию: А–Я</option>
-            <option value="title-desc">По названию: Я–А</option>
+            <option value="title-asc">По названию: А-Я</option>
+            <option value="title-desc">По названию: Я-А</option>
           </select>
         </div>
 
